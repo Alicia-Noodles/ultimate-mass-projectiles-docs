@@ -1,0 +1,1392 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Blueprint and C++ documentation for Ultimate Mass Projectiles">
+      
+      
+        <meta name="author" content="ParallelBeamStudio">
+      
+      
+        <link rel="canonical" href="https://alicia-noodles.github.io/ultimate-mass-projectiles-docs/reference/movement-and-target-selection/">
+      
+      
+      
+      
+        <link rel="prev" href="../projectile-definition/">
+      
+      
+        <link rel="next" href="../collision-and-damage/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Movement and target selection - Ultimate Mass Projectiles</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Ultimate Mass Projectiles" class="md-header__button md-logo" aria-label="Ultimate Mass Projectiles" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ultimate Mass Projectiles
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Movement and target selection
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="cyan"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/first-shot/" class="md-tabs__link">
+          
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  API reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Ultimate Mass Projectiles" class="md-nav__button md-logo" aria-label="Ultimate Mass Projectiles" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Ultimate Mass Projectiles
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/first-shot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  First projectile
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/choose-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Choose a firing node
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/spread/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shotgun spread
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/seeker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Homing and lock
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/pattern/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Timed rings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/glass/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Split after glass
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/multiplayer-muzzle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Network muzzle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spawning-and-cleanup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Spawning and cleanup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectile-definition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projectile definition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Movement and target selection
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Movement and target selection
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-a-seeker" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Set up a seeker
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Set up a seeker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#registertarget" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RegisterTarget
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unregistertarget" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UnregisterTarget
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setrefreshinterval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SetRefreshInterval
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#target-registration-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Target registration fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motion-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Motion fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-and-path-assets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Phase and path assets
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase and path assets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bakespline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BakeSpline
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../collision-and-damage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Collision and damage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../surface-responses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Surface responses
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pattern-graphs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pattern graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiplayer-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multiplayer setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectile-visuals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Projectile visuals
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project-settings-and-packaging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Project settings and packaging
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-a-seeker" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Set up a seeker
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Set up a seeker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#registertarget" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RegisterTarget
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unregistertarget" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UnregisterTarget
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setrefreshinterval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SetRefreshInterval
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#target-registration-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Target registration fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motion-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Motion fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-and-path-assets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Phase and path assets
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase and path assets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bakespline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BakeSpline
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="movement-and-target-selection">Movement and target selection<a class="headerlink" href="#movement-and-target-selection" title="Permanent link">&para;</a></h1>
+<p>SimulationMode supports Straight, Ballistic, Accelerated, DirectHoming, PredictiveHoming, Sine, Helix, Orbit, Waypoints, Spline and Boomerang. Select a mode first, then edit its Motion fields. A path asset holds shared local-space samples. A phase can switch mode after an elapsed time or travel distance.</p>
+<h2 id="set-up-a-seeker">Set up a seeker<a class="headerlink" href="#set-up-a-seeker" title="Permanent link">&para;</a></h2>
+<p>In the target actor’s Blueprint, call Register Target on the UMP Target Registry when its identity is ready. Pass Self and a Target Info with a positive StableId and the actor’s team. Call it again if metadata changes. The registry refreshes positions automatically. Call Unregister Target on End Play.</p>
+<p>For automatic homing, select DirectHoming, ForwardCone selection and a radius and cone that cover the intended enemy. Set a positive turn rate and pass the firing team and owner in the spawn request. For a lock-on weapon, select Assigned and put the enemy’s StableId in the request’s TargetId. PredictiveHoming leads moving targets using their sampled velocity.</p>
+<h3 id="registertarget">RegisterTarget<a class="headerlink" href="#registertarget" title="Permanent link">&para;</a></h3>
+<p><code>bool RegisterTarget(AActor* Actor,const FUMPTargetInfo&amp; Info)</code></p>
+<p>Game thread. Registers a live actor from this world under a positive stable ID. Register it again to change metadata. Returns false for an invalid actor, ID, score or ID already owned by another live actor. Position refresh is automatic.</p>
+<h3 id="unregistertarget">UnregisterTarget<a class="headerlink" href="#unregistertarget" title="Permanent link">&para;</a></h3>
+<p><code>void UnregisterTarget(int32 Id)</code></p>
+<p>Removes the target identified by its stable gameplay ID from this world's acquisition registry.</p>
+<h3 id="setrefreshinterval">SetRefreshInterval<a class="headerlink" href="#setrefreshinterval" title="Permanent link">&para;</a></h3>
+<p><code>void SetRefreshInterval(float Seconds)</code></p>
+<p>Changes the interval in simulation seconds between refreshes of registered actors' cached target data.</p>
+<h2 id="target-registration-fields">Target registration fields<a class="headerlink" href="#target-registration-fields" title="Permanent link">&para;</a></h2>
+<p><strong><code>int32 StableId=0</code></strong><br />
+Positive game-assigned target ID unique among live actors in this registry.</p>
+<p><strong><code>int64 OwnerId=0</code></strong><br />
+Gameplay owner key used for target exclusion.</p>
+<p><strong><code>int32 Team=INDEX_NONE</code></strong><br />
+Gameplay team used when rejecting allies during acquisition.</p>
+<p><strong><code>float Health=1</code></strong><br />
+Game-supplied health score used for lowest-health selection.</p>
+<p><strong><code>float Priority=0</code></strong><br />
+Game-supplied target preference used by weighted selection.</p>
+<p><strong><code>bool bAlive=true</code></strong><br />
+Makes this actor eligible for acquisition as a living target.</p>
+<p><strong><code>bool bCollisionEligible=true</code></strong><br />
+Makes this actor eligible for searches that require an interactable target.</p>
+<h2 id="motion-fields">Motion fields<a class="headerlink" href="#motion-fields" title="Permanent link">&para;</a></h2>
+<p><strong><code>float MinSpeed=0</code></strong><br />
+Lower bound on advanced movement speed in centimetres per second.</p>
+<p><strong><code>float MaxSpeed=100000</code></strong><br />
+Upper bound on advanced movement speed in centimetres per second.</p>
+<p><strong><code>float TurnDegreesPerSecond=180</code></strong><br />
+Maximum guided heading change in degrees per simulation second.</p>
+<p><strong><code>float AngularAcceleration=0</code></strong><br />
+Rate of change of angular speed in degrees per second squared.</p>
+<p><strong><code>float Delay=0</code></strong><br />
+Simulated seconds to travel before guidance activates.</p>
+<p><strong><code>float Duration=0</code></strong><br />
+Guidance window length in simulation seconds.</p>
+<p><strong><code>float MinimumDistance=5</code></strong><br />
+Near-target distance in centimetres used by the guidance evaluator.</p>
+<p><strong><code>float PredictionStrength=1</code></strong><br />
+Amount of target lead applied during predictive homing.</p>
+<p><strong><code>float MaxLeadSeconds=1</code></strong><br />
+Maximum simulated seconds of target travel considered when estimating an intercept.</p>
+<p><strong><code>EUMPSelection Selection=EUMPSelection::Nearest</code></strong><br />
+How to select an eligible target from the registry.</p>
+<p><strong><code>EUMPLoss TargetLoss=EUMPLoss::Reacquire</code></strong><br />
+Movement response when the assigned target becomes unavailable.</p>
+<p><strong><code>float LossTimeout=0</code></strong><br />
+Simulation time in seconds used by the target-loss policy.</p>
+<p><strong><code>float AcquisitionRadius=3000</code></strong><br />
+Maximum search radius in world centimetres around the projectile.</p>
+<p><strong><code>float SearchInterval=.2f</code></strong><br />
+Simulation seconds between eligible target searches.</p>
+<p><strong><code>float ConeHalfAngle=180</code></strong><br />
+Angular search limit in degrees on either side of the forward direction.</p>
+<p><strong><code>bool bAllowAllies=false</code></strong><br />
+Includes same-team actors among otherwise eligible targeting candidates.</p>
+<p><strong><code>bool bLineOfSight=false</code></strong><br />
+Adds a visibility check to candidate selection. This can increase scene query cost.</p>
+<p><strong><code>FName RequiredTag</code></strong><br />
+Optional gameplay name used to filter registered target metadata.</p>
+<p><strong><code>TSubclassOf&lt;AActor&gt; RequiredClass</code></strong><br />
+Optional actor class restriction for candidate targets.</p>
+<p><strong><code>TSubclassOf&lt;UInterface&gt; RequiredInterface</code></strong><br />
+Optional Unreal interface that a candidate actor must implement.</p>
+<p><strong><code>float PriorityWeight=1</code></strong><br />
+Contribution of registered priority to weighted selection.</p>
+<p><strong><code>float DistanceWeight=1</code></strong><br />
+Contribution of separation from the projectile to weighted selection.</p>
+<p><strong><code>float Amplitude=100</code></strong><br />
+Lateral wave displacement in centimetres.</p>
+<p><strong><code>float Frequency=1</code></strong><br />
+Oscillation frequency in cycles per simulation second.</p>
+<p><strong><code>float PhaseDegrees=0</code></strong><br />
+Starting angular phase of the procedural trajectory in degrees.</p>
+<p><strong><code>bool bSeedPhase=false</code></strong><br />
+Uses the spawn seed to vary the procedural starting phase.</p>
+<p><strong><code>bool bWorldAxes=false</code></strong><br />
+Evaluate oscillation relative to world axes instead of the launch basis.</p>
+<p><strong><code>float Radius=100</code></strong><br />
+Radial distance from the trajectory axis or orbit centre in centimetres.</p>
+<p><strong><code>float RadialGrowth=0</code></strong><br />
+Rate of change of helix radius in centimetres per simulation second.</p>
+<p><strong><code>float OrbitDegreesPerSecond=180</code></strong><br />
+Angular velocity around the orbit centre in degrees per simulation second.</p>
+<p><strong><code>FVector CentreOffset=FVector::ZeroVector</code></strong><br />
+Displacement of the orbit centre from its reference origin in centimetres.</p>
+<p><strong><code>bool bTrackCentre=false</code></strong><br />
+Follow a tracked target as the orbit centre when its sample is available.</p>
+<p><strong><code>FVector ExitDirection=FVector::ZeroVector</code></strong><br />
+Desired direction of travel when leaving the orbit.</p>
+<p><strong><code>float ReturnTime=1</code></strong><br />
+Simulated outbound time in seconds used to trigger boomerang return.</p>
+<p><strong><code>float ReturnDistance=0</code></strong><br />
+Outbound distance threshold in centimetres used to trigger return.</p>
+<p><strong><code>float ReturnSpeed=2000</code></strong><br />
+Boomerang return speed in centimetres per second.</p>
+<p><strong><code>TObjectPtr&lt;UUMPPath&gt; Path</code></strong><br />
+Shared sampled route to evaluate for waypoint or spline motion.</p>
+<p><strong><code>EUMPPathEnd End=EUMPPathEnd::Coast</code></strong><br />
+How the projectile continues when it reaches the end of the route.</p>
+<p><strong><code>float ArrivalRadius=1</code></strong><br />
+Distance in centimetres used to recognize arrival on a path.</p>
+<p><strong><code>bool bReverse=false</code></strong><br />
+Begin path traversal in the reverse direction.</p>
+<p><strong><code>int32 Substeps=4</code></strong><br />
+Upper bound on subdivisions of a curved movement step for collision, from 1 to 16.</p>
+<p><strong><code>float ChordTolerance=0.5f</code></strong><br />
+Maximum desired deviation from a collision chord in cm, subject to Substeps.</p>
+<h2 id="phase-and-path-assets">Phase and path assets<a class="headerlink" href="#phase-and-path-assets" title="Permanent link">&para;</a></h2>
+<p><strong><code>EUMPSimulationMode Mode=EUMPSimulationMode::Straight</code></strong><br />
+Movement evaluator used while this phase is active.</p>
+<p><strong><code>EUMPTransition Condition=EUMPTransition::ElapsedTime</code></strong><br />
+Selects time since phase entry or distance travelled since entry as the transition measure.</p>
+<p><strong><code>float Threshold=0</code></strong><br />
+End threshold relative to phase entry. Zero keeps this phase until expiry.</p>
+<p><strong><code>bool bRequireTargetForTransition=false</code></strong><br />
+Require a valid target before advancing to the next phase.</p>
+<p><strong><code>bool bUseOriginalDirection=false</code></strong><br />
+Use the launch direction when establishing this phase's movement basis.</p>
+<p><strong><code>float EntrySpeed=-1</code></strong><br />
+Negative retains the current forward speed.</p>
+<p><strong><code>FUMPMotionOptions Options</code></strong><br />
+Configuration specific to this stage of the trajectory.</p>
+<p><strong><code>TArray&lt;FVector&gt; Points</code></strong><br />
+Local-space path samples in centimetres, shared by all projectiles referencing this asset.</p>
+<p><strong><code>bool bClosed=false</code></strong><br />
+Connects the last local sample back to the first to form a closed route.</p>
+<h3 id="bakespline">BakeSpline<a class="headerlink" href="#bakespline" title="Permanent link">&para;</a></h3>
+<p><code>bool BakeSpline(USplineComponent* Spline,float SampleSpacing=50)</code></p>
+<p>Samples Spline into the shared local-space path. SampleSpacing is in centimetres. Returns whether baking succeeded.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.top","content.code.copy"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

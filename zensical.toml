@@ -1,0 +1,14 @@
+[project]
+site_url = "https://alicia-noodles.github.io/ultimate-mass-projectiles-docs/"
+docs_dir = "content"
+site_dir = "docs"
+site_name = "Ultimate Mass Projectiles"
+site_description = "Blueprint and C++ documentation for Ultimate Mass Projectiles"
+site_author = "ParallelBeamStudio"
+nav = [{Home = "index.md"}, {Guides = [{"First projectile" = "guides/first-shot.md"}, {"Choose a firing node" = "guides/choose-fire.md"}, {"Shotgun spread" = "guides/spread.md"}, {"Homing and lock" = "guides/seeker.md"}, {"Timed rings" = "guides/pattern.md"}, {"Split after glass" = "guides/glass.md"}, {"Network muzzle" = "guides/multiplayer-muzzle.md"}]}, {"API reference" = [{"Overview" = "reference/index.md"}, {"Spawning and cleanup" = "reference/spawning-and-cleanup.md"}, {"Projectile definition" = "reference/projectile-definition.md"}, {"Movement and target selection" = "reference/movement-and-target-selection.md"}, {"Collision and damage" = "reference/collision-and-damage.md"}, {"Surface responses" = "reference/surface-responses.md"}, {"Pattern graphs" = "reference/pattern-graphs.md"}, {"Multiplayer setup" = "reference/multiplayer-setup.md"}, {"Projectile visuals" = "reference/projectile-visuals.md"}, {"Project settings and packaging" = "reference/project-settings-and-packaging.md"}]}]
+[project.theme]
+features = ["navigation.tabs", "navigation.sections", "navigation.top", "content.code.copy"]
+[project.theme.palette]
+primary = "teal"
+accent = "cyan"
+

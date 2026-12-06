@@ -17,3 +17,7 @@ Build projectile weapons, guided attacks and timed formations for Unreal Engine 
 ## Look up an API
 
 Search for a node or field by its C++ name, such as **SpawnCone**, **ShooterPlayerId** or **ResolveFireTransform**. Browse the [API reference](reference/index.md) for signatures, defaults and usage.
+
+## Performance
+
+[View the v0.17.0-rc.1 benchmarks](benchmarks.md) for simulation, collision and rendered previews at up to 10,000 projectiles.
